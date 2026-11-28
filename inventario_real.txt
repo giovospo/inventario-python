@@ -1,0 +1,4 @@
+usuario: giovospo
+host: PORTATIL-LENOVO-GIO
+ip: 172.28.141.247
+fecha: 2026-11-28 15:48:30.476412

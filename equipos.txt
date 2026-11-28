@@ -1,0 +1,9 @@
+Nombre: Servidor Web
+IP: 192.168.1.10
+
+Nombre: Servidor BD
+IP: 192.168.1.20
+
+Nombre: Kali
+IP: 172.28.141.247
+

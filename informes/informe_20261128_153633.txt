@@ -1,0 +1,9 @@
+Usuario: giovospo
+Host: PORTATIL-LENOVO-GIO
+IP: 172.28.141.247
+Fecha: 2026-11-28 15:36:33.807815
+
+MEMORIA
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       646Mi        14Gi       4.8Mi       400Mi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
