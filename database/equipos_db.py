@@ -107,3 +107,34 @@ def eliminar_equipo(nombre):
 
     conn.commit()
     conn.close()
+
+def actualizar_equipo(
+    nombre,
+    usuario,
+    ip,
+    sistema_operativo,
+    ubicacion
+):
+
+    conn = get_connection()
+
+    conn.execute(
+        """
+        UPDATE equipos
+        SET usuario = ?,
+            ip = ?,
+            sistema_operativo = ?,
+            ubicacion = ?
+        WHERE nombre = ?
+        """,
+        (
+            usuario,
+            ip,
+            sistema_operativo,
+            ubicacion,
+            nombre
+        )
+    )
+
+    conn.commit()
+    conn.close()

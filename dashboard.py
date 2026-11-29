@@ -5,7 +5,8 @@ import streamlit as st
 from database.equipos_db import (
     agregar_equipo,
     buscar_equipo,
-    eliminar_equipo
+    eliminar_equipo,
+    actualizar_equipo
 )
 
 st.set_page_config(
@@ -109,6 +110,58 @@ st.dataframe(
     df,
     width="stretch"
 )
+
+st.subheader(
+    "✏️ Editar equipo"
+)
+
+equipo_editar = st.selectbox(
+    "Selecciona un equipo para editar",
+    df["nombre"].tolist(),
+    key="editar"
+)
+
+datos_equipo = df[
+    df["nombre"] == equipo_editar
+].iloc[0]
+
+nuevo_usuario = st.text_input(
+    "Usuario",
+    value=datos_equipo["usuario"]
+)
+
+nueva_ip = st.text_input(
+    "IP",
+    value=datos_equipo["ip"]
+)
+
+nuevo_so = st.text_input(
+    "Sistema operativo",
+    value=datos_equipo["sistema_operativo"]
+)
+
+nueva_ubicacion = st.text_input(
+    "Ubicación",
+    value=datos_equipo["ubicacion"]
+)
+
+if st.button(
+    "Guardar cambios"
+):
+
+    actualizar_equipo(
+        equipo_editar,
+        nuevo_usuario,
+        nueva_ip,
+        nuevo_so,
+        nueva_ubicacion
+    )
+
+    st.success(
+        "✅ Equipo actualizado correctamente"
+    )
+
+    st.rerun()
 
 st.subheader(
     "🗑️ Eliminar equipo"
