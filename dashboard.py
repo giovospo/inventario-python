@@ -4,7 +4,8 @@ import streamlit as st
 
 from database.equipos_db import (
     agregar_equipo,
-    buscar_equipo
+    buscar_equipo,
+    eliminar_equipo
 )
 
 st.set_page_config(
@@ -108,5 +109,28 @@ st.dataframe(
     df,
     width="stretch"
 )
+
+st.subheader(
+    "🗑️ Eliminar equipo"
+)
+
+equipo_eliminar = st.selectbox(
+    "Selecciona un equipo",
+    df["nombre"].tolist()
+)
+
+if st.button(
+    "Eliminar equipo"
+):
+
+    eliminar_equipo(
+        equipo_eliminar
+    )
+
+    st.success(
+        "Equipo eliminado correctamente"
+    )
+
+    st.rerun()
 
 conn.close()
