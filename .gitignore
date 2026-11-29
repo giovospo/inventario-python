@@ -1,3 +1,9 @@
 __pycache__/
 *.pyc
-inventario_backup.py
+
+inventario.db
+
+Mafe_Juli_Mapu_0
+Mafe_Juli_Mapu_0.pub
+
+*.save
