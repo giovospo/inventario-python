@@ -128,7 +128,7 @@ if st.button(
     )
 
     st.success(
-        "Equipo eliminado correctamente"
+        "✅ Equipo eliminado correctamente"
     )
 
     st.rerun()
